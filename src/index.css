@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+/* ================================ */
+/* TAILWIND v4 THEME CONFIG */
+/* ================================ */
+@theme {
+  --color-primary: #176e25;
+  --color-background-light: #f6f8f6;
+  --color-background-dark: #040a05;
+  --color-glass-card: #081b0a;
+  --color-emerald-custom: #176f25;
+  --color-glass-bg: #081b0a;
+  --color-glass-dark: #081b0a;
+  --color-border-inactive: #0c2a11;
+  --color-soft-gray: #a3b1a6;
+  --font-family-display: "Inter", sans-serif;
+  --radius: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 1.5rem;
+}
+
+/* ================================ */
+/* UTILITIES */
+/* ================================ */
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ================================ */
+/* BASE STYLES */
+/* ================================ */
+body {
+  min-height: max(884px, 100dvh);
+  background-color: #040a05;
+  color: #f1f5f9;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+html:not(.dark) body {
+  background-color: #f5f7f5;
+  color: #1e293b;
+}
+
+/* ================================ */
+/* DARK MODE GLASS EFFECTS (default) */
+/* ================================ */
+.glass-morphism, .glass-panel, .glass-effect {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(8, 27, 10, 0.7);
+  border: 1px solid rgba(23, 110, 37, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.liquid-glass {
+  background: rgba(4, 10, 5, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background 0.5s ease;
+}
+
+/* ================================ */
+/* LIGHT MODE GLASS EFFECTS */
+/* ================================ */
+html:not(.dark) .glass-morphism,
+html:not(.dark) .glass-panel,
+html:not(.dark) .glass-effect {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(23, 110, 37, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
+}
+
+html:not(.dark) .liquid-glass {
+  background: rgba(255, 255, 255, 0.85);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+html:not(.dark) .bg-background-dark {
+  background-color: #f5f7f5;
+}
+
+html:not(.dark) .bg-glass-card {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+html:not(.dark) .bg-glass-dark {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ================================ */
+/* GLOW & EFFECT UTILITIES */
+/* ================================ */
+.liquid-glow {
+  box-shadow: 0 0 20px rgba(23, 110, 37, 0.4);
+}
+
+.progress-ring-glow {
+  filter: drop-shadow(0 0 8px rgba(23, 111, 37, 0.8));
+}
+
+.glow-border {
+  box-shadow: 0 0 15px rgba(23, 111, 37, 0.4);
+}
+
+.emerald-shadow {
+  box-shadow: 0 10px 25px -5px rgba(23, 111, 37, 0.5);
+}
+
+.glow-accent {
+  box-shadow: 0 0 20px rgba(23, 110, 37, 0.2);
+}
+
+.shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ================================ */
+/* LIGHT MODE GLOW ADJUSTMENTS */
+/* ================================ */
+html:not(.dark) .liquid-glow {
+  box-shadow: 0 0 20px rgba(23, 110, 37, 0.25);
+}
+
+html:not(.dark) .emerald-shadow {
+  box-shadow: 0 10px 25px -5px rgba(23, 111, 37, 0.3);
+}
